@@ -1,0 +1,23 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Siapkan Rust
+        run: rustup target add x86_64-pc-windows-gnu
+      - name: Tes aturan waktu
+        run: |
+          rustc --edition 2021 --test src/logika.rs -o uji.exe
+          ./uji.exe
+      - name: Build
+        run: cargo build --release --locked --target x86_64-pc-windows-gnu
