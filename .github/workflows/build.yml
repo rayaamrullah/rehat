@@ -21,6 +21,17 @@ jobs:
           ./uji.exe
       - name: Build
         run: cargo build --release --locked --target x86_64-pc-windows-gnu
+      - name: Coba nyalakan
+        shell: pwsh
+        run: |
+          foreach ($arg in '/contoh', '/atur') {
+            $p = Start-Process target/x86_64-pc-windows-gnu/release/rehat.exe $arg -PassThru
+            Start-Sleep 6
+            $p.Refresh()
+            if ($p.HasExited) { throw "Rehat $arg berhenti sendiri, kode $($p.ExitCode)" }
+            "{0}: jalan, jendela '{1}', RAM {2:N1} MB (privat {3:N1} MB)" -f $arg, $p.MainWindowTitle, ($p.WorkingSet64/1MB), ($p.PrivateMemorySize64/1MB)
+            Stop-Process $p
+          }
       - name: Simpan hasil build
         uses: actions/upload-artifact@v4
         with:
