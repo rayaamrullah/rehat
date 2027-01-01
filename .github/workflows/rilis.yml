@@ -1,0 +1,43 @@
+name: Rilis
+
+# Dijalankan manual dari tab Actions. Membangun exe dari kode, lalu menerbitkannya.
+on:
+  workflow_dispatch:
+    inputs:
+      versi:
+        description: Nomor versi
+        required: true
+        default: 1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  rilis:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSI: ${{ inputs.versi }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tes dan build
+        run: |
+          rustup target add x86_64-pc-windows-gnu
+          rustc --edition 2021 --test src/logika.rs -o uji.exe && ./uji.exe
+          cargo build --release --locked --target x86_64-pc-windows-gnu
+          cp target/x86_64-pc-windows-gnu/release/rehat.exe Rehat.exe
+      - name: Terbitkan
+        run: |
+          cat > catatan.md <<EOF
+          Unduh \`Rehat.exe\`, buka, klik **Lihat contoh**, lalu **Aktifkan**.
+
+          Antivirus bisa menganggap aplikasi ini berbahaya. Baca [catatannya di README](https://github.com/$GITHUB_REPOSITORY#mulai) sebelum memakainya.
+
+          Exe ini dibangun GitHub Actions langsung dari kode di repo ini.
+
+          SHA-256: \`$(sha256sum Rehat.exe | cut -d' ' -f1)\`
+          EOF
+          gh release create "v$VERSI" Rehat.exe --target "$GITHUB_SHA" --title "Rehat $VERSI" --notes-file catatan.md

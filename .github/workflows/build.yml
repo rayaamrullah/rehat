@@ -21,3 +21,8 @@ jobs:
           ./uji.exe
       - name: Build
         run: cargo build --release --locked --target x86_64-pc-windows-gnu
+      - name: Simpan hasil build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rehat
+          path: target/x86_64-pc-windows-gnu/release/rehat.exe

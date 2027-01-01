@@ -405,7 +405,7 @@ unsafe fn buat_edit() {
     let gaya = WS_CHILD | (ES_MULTILINE | ES_AUTOVSCROLL) as u32;
     p.edit = CreateWindowExW(0, w("EDIT").as_ptr(), null(), gaya, 0, 0, 10, 10, p.hwnd, null_mut(), inst(), null());
     SendMessageW(p.edit, EM_LIMITTEXT, 160, 0);
-    p.edit_asli = SetWindowLongPtrW(p.edit, GWLP_WNDPROC, proc_edit as usize as isize);
+    p.edit_asli = SetWindowLongPtrW(p.edit, GWLP_WNDPROC, proc_edit as *const () as isize);
 }
 fn isi_edit() -> String {
     let mut b = vec![0u16; 400];

@@ -24,6 +24,10 @@ fn panik(_: &core::panic::PanicInfo) -> ! {
     unsafe { ExitProcess(3) }
 }
 
+/// Pustaka `alloc` bawaan rustup merujuk simbol ini. Tidak pernah dipanggil, karena panic = "abort".
+#[no_mangle]
+extern "C" fn rust_eh_personality() {}
+
 pub unsafe fn baris_perintah() -> String {
     let p = GetCommandLineW();
     let mut n = 0;
