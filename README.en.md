@@ -32,6 +32,7 @@ Stricter schedules apply at once. Looser ones start the next day.
 
 - One exe of about 140 KB. No installer, no admin rights.
 - Doesn't run during the day. Task Scheduler opens it 10 minutes before bedtime.
+- About 16 MB of RAM while the screen is up, measured on Windows in GitHub Actions.
 - Written in Rust (`no_std`) directly on Win32.
 - Never uses the internet. All data stays on your laptop.
 

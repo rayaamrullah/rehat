@@ -46,6 +46,7 @@ Alasan terakhirmu ditampilkan lagi setiap kali kamu mau membuka blokir. Membaca 
 
 - Satu berkas exe, sekitar 140 KB, tanpa instalasi dan tanpa akses admin.
 - Siang hari tidak berjalan sama sekali. Task Scheduler membukanya 10 menit sebelum jam istirahat.
+- Sekitar 16 MB RAM saat layarnya tampil, diukur di Windows lewat GitHub Actions.
 - Ditulis dengan Rust (`no_std`) langsung di atas Win32. Tanpa Electron, tanpa .NET.
 - Tidak memakai internet. Semua data tersimpan di laptopmu.
 
