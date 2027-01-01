@@ -61,3 +61,7 @@ You need [Rust](https://rustup.rs) and MinGW-w64 (for `gcc` and `windres`).
 rustup target add x86_64-pc-windows-gnu
 cargo build --release --target x86_64-pc-windows-gnu
 ```
+
+## License
+
+[MIT](LICENSE)

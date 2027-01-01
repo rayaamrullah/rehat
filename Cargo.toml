@@ -2,6 +2,7 @@
 name = "rehat"
 version = "1.0.0"
 edition = "2021"
+license = "MIT"
 
 [features]
 uji = [] # waktu palsu lewat env REHAT_WAKTU, hanya untuk pengujian

@@ -124,4 +124,8 @@ Data ada di `%LOCALAPPDATA%\Rehat`: `data.txt` untuk pengaturan dan `catatan.tsv
 
 </details>
 
+## Lisensi
+
+[MIT](LICENSE). Bebas dipakai, diubah, dan dibagikan, asalkan pemberitahuan lisensinya ikut disertakan.
+
 <sub>Gambar layar blokir diambil di emulator, jadi font di Windows sedikit berbeda.</sub>
